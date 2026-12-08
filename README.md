@@ -12,71 +12,89 @@ Working drafts · 7 December 2026
 
 ## Contributions
 
-- **CNF model counting.** The draft combines signed sparsification with
-  interpolation to count satisfying assignments exactly in subexponential
-  time for a range of clause widths that grows with the number of variables.
-- **Bounded-rank Hitting Set.** Each element of a minimal hitting set
-  has an edge that no other selected element hits. The draft uses these
-  private edges to encode each search trial in $O_d(k)$ bits for fixed
-  rank $d$ and budget $k$. This saves a factor of $\log\log k$ in the
-  running-time exponent.
-- **Observation selection.** The draft tracks pairs of possible states
-  that the selected readings cannot distinguish. It gives matching upper
-  and lower bounds on the number of distinct summaries needed when
-  decisions about which readings to buy follow a fixed order.
+The drafts dated 7 December 2026 propose answers to two questions that the
+cited papers left open. The third draft gives tight bounds for a specific
+model of observation selection. Lean checks selected steps in each argument.
+The full proofs and complexity analyses remain unreviewed.
 
-The first two algorithms are deterministic and use polynomial space.
-Lean verifies selected steps. The full proofs are in the papers.
+### 1. How wide can clauses grow while SAT stays subexponential?
 
-## How large must a reusable observation summary be?
+[Koana, Kumabe and Nederlof (3 December 2026, revised 4 December), p. 2 and footnote 4](https://arxiv.org/pdf/2612.05927v2#page=2)
+ask whether satisfiability on $n$ variables can be decided in $2^{o(n)}$
+time for every clause width $k=o(\sqrt{\log n})$. They report a known
+range of $k=o((\log n)^{1/4}/\sqrt{\log\log n})$.
 
-The third paper asks which subsets of binary readings determine an answer
-on **every possible world**. Suppose a layered machine with at most $r$
-states per cut describes the possible worlds. Read the purchase decisions
-in the same order as the readings. After any prefix of decisions, count
-how many different Boolean functions of the remaining purchases can arise.
-
-For $M=\binom{r}{2}$ and $r\ge2$, the worst count is **exactly $2^M$**
-with a single final target bit. With interleaved target bits it is
-**exactly $3^M+1$** when the input can be nondeterministic. Partial
-deterministic machines attain the first bound and reach at least
-$2\cdot3^{M-1}+1$ in the second setting. For even $r\ge6$ they
-provably fall short of $3^M+1$. Examples with only quadratically
-many worlds still attain both leading exponents.
-This bounds the size of an ordered representation. It gives no similar
-time lower bound for finding a single cheapest set of readings.
-
-## What changes after the ETH refutation?
-
-**Clause width can grow.** The October [OpenAI](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026)
-and [Claude](https://github.com/anthropics/formal-math/tree/main/eth)
-results already give a better fixed-width exponent than the first paper.
-The first paper extends the range in which an exact model count takes
-$2^{o(n)}$ time up to a fixed polynomial in explicit input length.
-For $n$ variables it permits width
+[Theorem 1 and Corollary 2 of the CNF draft, pp. 1–2](growing-width-sat/main.pdf#page=2)
+propose **exact counting** in $2^{o(n)}\,|I|^{O(1)}$ time throughout the
+larger range
 
 $$
 k=o\left(\frac{\log n}{(\log\log n)(\log\log\log n)}\right).
 $$
 
-For example, $\lfloor(\log n)^{3/4}\rfloor$ qualifies. This covers the
-SAT decision question in [Koana, Kumabe and Nederlof, p. 2](https://arxiv.org/pdf/2612.05927v2#page=2).
-Unrestricted clause width remains outside the result.
+A positive count decides SAT. The range covers the entire question and
+includes $k=\lfloor(\log n)^{3/4}\rfloor$. Corollary 2 also gives an
+explicit $2^{O(n/\log\log n)}\,|I|^{O(1)}$ time bound when
+$k=O(\log n/((\log\log n)^3(\log\log\log n)^2))$.
 
-**The parameter can be the solution budget.** In the second paper $d$
-bounds the size of each input set and stays fixed. Now $k$ denotes the
-budget. The proposed search algorithm finds a hitting set or proves
-infeasibility in
+The algorithm is deterministic and uses polynomial space. It combines
+signed sparsification with interpolation. The polynomial in the explicit
+input length $|I|$ has degree independent of $k$. With duplicate clauses
+removed, the input itself has size $2^{o(n)}$ throughout this range.
+At fixed width, the October
+[OpenAI](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026)
+and [Claude](https://github.com/anthropics/formal-math/tree/main/eth)
+bounds give a smaller exponent. The draft leaves unrestricted width unresolved.
 
-$$
-2^{O_d(k\log\log k/\sqrt{\log k})}\,|I|^{O(1)}
-$$
+### 2. Can Hitting Set match the SAT exponent in the solution budget?
 
-bit operations. This removes one factor of $\log\log k$ from the
-exponent in the comparison in [Kundu et al., §13](https://arxiv.org/pdf/2612.03668v1#page=80).
-It uses their sparsification result and OpenAI's sparse polynomial
-counting lemma. It also permits nonnegative integer costs when $k$
-bounds total cost. Counting distinct hitting sets is a separate problem.
+[Kundu et al. (2 December 2026), §13, p. 78](https://arxiv.org/pdf/2612.03668v1#page=80)
+ask whether the extra factor of $\log\log k$ can be removed for every
+fixed rank $d\ge3$. Here $d$ bounds the size of each input set and $k$
+bounds the number of elements selected.
+
+| Unit-cost search | Exponent of 2 in the running time |
+| --- | --- |
+| [Kundu et al., Theorem 6.13](https://arxiv.org/pdf/2612.03668v1#page=44), under their quantitative SAT assumption | $O_d(k(\log\log k)^2/\sqrt{\log k})$ |
+| [Hitting Set draft, Theorem 1, p. 1](hitting-set/main.pdf#page=1) | $O_d(k\log\log k/\sqrt{\log k})$ |
+
+Both bounds include a polynomial factor in the input length. The draft
+**removes one factor of $\log\log k$**. A private edge identifies one
+selected element. Using these edges to encode membership leaves room
+to enforce the budget within $O_d(k)$ bits per trial. The deterministic
+algorithm uses polynomial space and permits nonnegative integer costs
+when $k$ bounds total cost.
+
+The proof uses Kundu et al.'s sparsification and OpenAI's sparse polynomial
+counting lemma. The draft leaves open whether the same improvement follows
+from the quantitative SAT decision assumption alone. The bound covers
+finding a hitting set or proving infeasibility. Counting distinct hitting
+sets is a separate problem.
+
+### 3. How large must a reusable observation summary be?
+
+[The observation draft, theorem on p. 1 and §§4–6](observation-width/main.pdf#page=1)
+gives **matching upper and lower bounds** for purchase decisions read in
+the same order as the observations. No earlier open question is claimed
+for this result.
+
+Suppose a layered machine with at most $r\ge2$ states per cut describes
+the possible worlds. A set of readings succeeds if it determines the
+target on every world. After some purchase decisions, different prefixes
+can leave different sets of successful ways to finish. Put $M=\binom{r}{2}$.
+
+| Target and input model | Worst-case number of distinct summaries at one cut |
+| --- | --- |
+| One final target bit, deterministic or nondeterministic | Exactly $2^M$ |
+| Interleaved target bits, nondeterministic | Exactly $3^M+1$ |
+| Interleaved target bits, partial deterministic | Between $2\cdot3^{M-1}+1$ and $3^M+1$ |
+
+For even $r\ge6$, [§6, p. 5](observation-width/main.pdf#page=5) improves
+the last upper bound to $3^M$. The exact deterministic maximum with
+interleaved targets remains open. [§7, p. 6](observation-width/main.pdf#page=6)
+attains both leading exponents with only $O(r^2)$ possible worlds.
+These bounds concern the size of an ordered representation. They give
+no time lower bound for finding a single cheapest set of readings.
 
 ## Reading and checking
 
