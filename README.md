@@ -10,9 +10,23 @@ Working drafts · 7 December 2026
 | Private edges and the solution-size exponent for bounded-rank Hitting Set | [PDF](hitting-set/main.pdf) | [Lean and example](hitting-set/README.md) |
 | The width of exact observation selection | [PDF](observation-width/main.pdf) | [Lean and examples](observation-width/README.md) |
 
-Lean verifies selected steps.
-The full theorems remain written proofs. The first two papers propose
-deterministic algorithms using polynomial space.
+## Contributions
+
+- **CNF model counting.** The draft combines signed sparsification with
+  interpolation to count satisfying assignments exactly in subexponential
+  time for a range of clause widths that grows with the number of variables.
+- **Bounded-rank Hitting Set.** Each element of a minimal hitting set
+  has an edge that no other selected element hits. The draft uses these
+  private edges to encode each search trial in $O_d(k)$ bits for fixed
+  rank $d$ and budget $k$. This saves a factor of $\log\log k$ in the
+  running-time exponent.
+- **Observation selection.** The draft tracks pairs of possible states
+  that the selected readings cannot distinguish. It gives matching upper
+  and lower bounds on the number of distinct summaries needed when
+  decisions about which readings to buy follow a fixed order.
+
+The first two algorithms are deterministic and use polynomial space.
+Lean verifies selected steps. The full proofs are in the papers.
 
 ## How large must a reusable observation summary be?
 
