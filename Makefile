@@ -1,0 +1,17 @@
+LEAN ?= lean
+PYTHON ?= python3
+PAPERS := growing-width-sat hitting-set observation-width
+
+.PHONY: check lean examples
+check: lean examples
+
+lean:
+	@set -e; for proof in */lean/*.lean; do \
+		echo "$$proof"; \
+		$(LEAN) -DwarningAsError=true "$$proof"; \
+	done
+
+examples:
+	@set -e; for dir in $(PAPERS); do \
+		$(PYTHON) -I "$$dir/check.py"; \
+	done

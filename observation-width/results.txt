@@ -1,0 +1,16 @@
+family n axes width words signatures coded_tests exhaustive_menus
+sparse-general 2 9 3 6 3 6 128
+sparse-general 3 19 5 18 27 162 32768
+sparse-general 4 33 6 36 729 8748 0
+sparse-binary 2 7 3 4 2 2 64
+sparse-binary 3 13 4 12 8 24 4096
+sparse-binary 4 21 6 24 64 384 0
+exact-general 2 10 2 6 2 4 256
+exact-general 3 20 3 104 18 108 131072
+exact-binary 2 7 2 3 2 2 64
+exact-binary 3 12 3 10 8 24 2048
+exact-binary 4 17 4 56 64 384 65536
+interleaved-deterministic 2 12 2 12 3 9 512
+interleaved-deterministic 3 22 3 208 19 133 262144
+interleaved-nondeterministic 2 12 2 12 4 12 512
+interleaved-nondeterministic 3 22 3 240 28 196 262144
