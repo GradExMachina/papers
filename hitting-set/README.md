@@ -2,7 +2,12 @@
 
 This paper has never been reviewed.
 
-[Paper](main.pdf)
+OpenAI Codex developed the private-edge encoding, restriction proof and
+running-time analysis from the idea of reusing local solutions across
+intervals. Codex drafted the paper, formalized selected results in Lean 4
+and wrote the companion checks.
+
+[Paper](main.pdf) · [Typst source](main.typ)
 
 The example in Section 4 explains why simply adding all the private
 witnesses modulo two can erase a selected element. The proof introduces

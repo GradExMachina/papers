@@ -2,7 +2,12 @@
 
 This paper has never been reviewed.
 
-[Paper](main.pdf)
+OpenAI Codex developed the counting argument and growing-width analysis
+from the idea of reusing counts across groups of variables. Codex drafted
+the paper, formalized selected results in Lean 4 and wrote the companion
+checks.
+
+[Paper](main.pdf) · [Typst source](main.typ)
 
 For a first reading, take the localization lemma in Section 3 as given
 and go directly from Section 2 to Section 4. The key distinction is

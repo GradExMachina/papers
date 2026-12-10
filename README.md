@@ -4,18 +4,27 @@ Working drafts · 7 December 2026
 
 **These papers have never been reviewed.**
 
+The starting idea was to solve a group once and reuse a compact summary
+wherever the same problem arose. The research questions grew out of
+discussions about what those summaries must preserve and whether they
+could improve running times.
+
+**AI disclosure.** OpenAI Codex developed the mathematical arguments from
+these ideas, drafted the papers, formalized selected results in Lean 4 and
+wrote the companion programs. The Lean proofs cover parts of each argument.
+The full proofs and complexity analyses remain unreviewed.
+
 | Paper | Read | Check |
 | --- | --- | --- |
-| Counting CNF models at growing clause width | [PDF](growing-width-sat/main.pdf) | [Lean and example](growing-width-sat/README.md) |
-| Private edges and the solution-size exponent for bounded-rank Hitting Set | [PDF](hitting-set/main.pdf) | [Lean and example](hitting-set/README.md) |
-| The width of exact observation selection | [PDF](observation-width/main.pdf) | [Lean and examples](observation-width/README.md) |
+| Counting CNF models at growing clause width | [PDF](growing-width-sat/main.pdf) · [Typst](growing-width-sat/main.typ) | [Lean and example](growing-width-sat/README.md) |
+| Private edges and the solution-size exponent for bounded-rank Hitting Set | [PDF](hitting-set/main.pdf) · [Typst](hitting-set/main.typ) | [Lean and example](hitting-set/README.md) |
+| The width of exact observation selection | [PDF](observation-width/main.pdf) · [Typst](observation-width/main.typ) | [Lean and examples](observation-width/README.md) |
 
 ## Contributions
 
 The drafts dated 7 December 2026 propose answers to two questions that the
 cited papers left open. The third draft gives tight bounds for a specific
-model of observation selection. Lean checks selected steps in each argument.
-The full proofs and complexity analyses remain unreviewed.
+model of observation selection.
 
 ### 1. How wide can clauses grow while SAT stays subexponential?
 
@@ -98,7 +107,9 @@ no time lower bound for finding a single cheapest set of readings.
 
 ## Reading and checking
 
-Open the PDFs linked above.
+Each PDF has a standalone Typst source in the same directory. To rebuild
+a paper with Typst 0.15.0, run `typst compile main.typ` in its directory.
+
 The formal proofs use [Lean 4.19.0](https://lean-lang.org/install/) and its standard library.
 The small examples use Python 3.10 or later with assertions enabled.
 Run any of these independently from the repository root.

@@ -2,7 +2,12 @@
 
 This paper has never been reviewed.
 
-[Paper](main.pdf) · [Lean](lean/Width.lean) · [Finite checks](check.py)
+Starting from the idea of compact summaries that preserve every possible
+observation, OpenAI Codex formulated the ordered width question and
+developed the bounds and constructions. Codex drafted the paper,
+formalized selected results in Lean 4 and wrote the companion checks.
+
+[Paper](main.pdf) · [Typst source](main.typ) · [Lean](lean/Width.lean) · [Finite checks](check.py)
 
 The input reads possible worlds. The output reads decisions about which
 coordinates to observe. It accepts exactly when agreement on those
