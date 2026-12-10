@@ -2,7 +2,7 @@ LEAN ?= lean
 PYTHON ?= python3
 PAPERS := growing-width-sat hitting-set observation-width
 
-.PHONY: check lean examples
+.PHONY: check lean examples storage
 check: lean examples
 
 lean:
@@ -15,3 +15,6 @@ examples:
 	@set -e; for dir in $(PAPERS); do \
 		$(PYTHON) -I "$$dir/check.py"; \
 	done
+
+storage:
+	cd abstract-storage/formal && lake build

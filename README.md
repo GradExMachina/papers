@@ -1,6 +1,6 @@
-# Exact algorithms and the cost of reusable summaries
+# Exact algorithms, reusable summaries and abstract storage devices
 
-Working drafts · 7 December 2026
+Working drafts · 7–10 December 2026
 
 **These papers have never been reviewed.**
 
@@ -10,15 +10,17 @@ discussions about what those summaries must preserve and whether they
 could improve running times.
 
 **AI disclosure.** OpenAI Codex developed the mathematical arguments from
-these ideas, drafted the papers, formalized selected results in Lean 4 and
-wrote the companion programs. The Lean proofs cover parts of each argument.
-The full proofs and complexity analyses remain unreviewed.
+these ideas, drafted the papers, wrote the companion programs and
+formalized the results in Lean 4. The formalization covers selected steps
+in the first three drafts and the full main theorem in the fourth under
+its stated assumptions. All four drafts await independent review.
 
 | Paper | Read | Check |
 | --- | --- | --- |
 | Counting CNF models at growing clause width | [PDF](growing-width-sat/main.pdf) · [Typst](growing-width-sat/main.typ) | [Lean and example](growing-width-sat/README.md) |
 | Private edges and the solution-size exponent for bounded-rank Hitting Set | [PDF](hitting-set/main.pdf) · [Typst](hitting-set/main.typ) | [Lean and example](hitting-set/README.md) |
 | The width of exact observation selection | [PDF](observation-width/main.pdf) · [Typst](observation-width/main.typ) | [Lean and examples](observation-width/README.md) |
+| Unique factorization of finite abstract storage devices | [PDF](abstract-storage/main.pdf) · [Typst](abstract-storage/main.typ) | [Lean proof and audit](abstract-storage/README.md) |
 
 ## Contributions
 
@@ -105,12 +107,28 @@ attains both leading exponents with only $O(r^2)$ possible worlds.
 These bounds concern the size of an ordered representation. They give
 no time lower bound for finding a single cheapest set of readings.
 
+### 4. Are prime factorizations of finite abstract storage devices unique?
+
+[König, Maurer and Tessaro (2009), §5](https://crypto.ethz.ch/publications/files/KoMaTe09.pdf#page=12)
+asked whether different prime factorizations can arise once arbitrary
+read arities are allowed. The [new draft](abstract-storage/main.pdf)
+proves uniqueness up to permutation and device equivalence for finite
+nonempty state and read sets. The proof constructs a common refinement
+of two decompositions and derives cancellation. The
+[formal statement](abstract-storage/formal/Storage/Statement.lean)
+allows repeated factors and disconnected devices.
+
 ## Reading and checking
 
 Each PDF has a standalone Typst source in the same directory. To rebuild
 a paper with Typst 0.15.0, run `typst compile main.typ` in its directory.
 
-The formal proofs use [Lean 4.19.0](https://lean-lang.org/install/) and its standard library.
+All proofs use [Lean 4.19.0](https://lean-lang.org/install/). The
+[abstract storage project](abstract-storage/README.md#reproduce) also
+uses pinned mathlib dependencies. Run `make storage` to build it and
+audit its axioms.
+
+For the first three drafts, Lean needs only the standard library.
 The small examples use Python 3.10 or later with assertions enabled.
 Run any of these independently from the repository root.
 
@@ -119,7 +137,8 @@ make lean
 make examples
 ```
 
-`make check` runs both. No Mathlib or third-party Python packages are needed. The [SAT notes](growing-width-sat/README.md), [Hitting Set notes](hitting-set/README.md) and
+`make check` runs both for the first three drafts. Those checks require no
+mathlib or third-party Python packages. The [SAT notes](growing-width-sat/README.md), [Hitting Set notes](hitting-set/README.md) and
 [observation notes](observation-width/README.md) give the commands and
 identify what each check establishes.
 
